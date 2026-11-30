@@ -6,6 +6,10 @@ import {
   computeDailyContractStatus,
   type CycleProgress,
 } from '../game/rules';
+import emblemCoreImg from '../assets/images/photo_emblem_core_1795941599338.jpg';
+import modeClearImg from '../assets/images/photo_mode_clear_1795941601428.jpg';
+import modeHeavyFogImg from '../assets/images/photo_mode_heavy_fog_1795941600977.jpg';
+import modeSteadyImg from '../assets/images/photo_mode_steady_1795941600952.jpg';
 import {
   CAPACITY_MODES,
   SECTORS,
@@ -30,19 +34,19 @@ interface HeroStatusDeckProps {
   onOpenTitleScreen: () => void;
 }
 
-const EMBLEM_SRC = '/src/assets/images/photo_emblem_core_1795941599338.jpg';
+const EMBLEM_SRC = emblemCoreImg;
 
 const MODE_PHOTO_MAP: Record<CapacityMode, { src: string; alt: string }> = {
   heavy_fog: {
-    src: '/src/assets/images/photo_mode_heavy_fog_1795941600977.jpg',
+    src: modeHeavyFogImg,
     alt: 'Quiet low-light bedroom sanctuary with warm lamp and rain mist on the window',
   },
   steady: {
-    src: '/src/assets/images/photo_mode_steady_1795941600952.jpg',
+    src: modeSteadyImg,
     alt: 'Focused tactile mechanical keyboard and warm brass lamp on a clean dark oak desk',
   },
   clear: {
-    src: '/src/assets/images/photo_mode_clear_1795941601428.jpg',
+    src: modeClearImg,
     alt: 'Bright modern night studio loft with crisp illuminated skyline and organized workbench',
   },
 };

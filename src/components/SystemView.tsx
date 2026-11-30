@@ -16,6 +16,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import systemWorkbenchImg from '../assets/images/photo_system_workbench_1795941666202.jpg';
 import { findMissingStarterQuests } from '../game/rules';
 import { createStarterQuests } from '../game/seedData';
 import { SECTORS, type RecoveryQuest } from '../types/recovery';
@@ -44,7 +45,7 @@ interface SystemViewProps {
   resetBusy?: boolean;
 }
 
-const SYSTEM_ART_SRC = '/src/assets/images/photo_system_workbench_1795941666202.jpg';
+const SYSTEM_ART_SRC = systemWorkbenchImg;
 
 export function SystemView({
   uid,

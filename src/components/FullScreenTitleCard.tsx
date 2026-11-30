@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import emblemCoreImg from '../assets/images/photo_emblem_core_1795941599338.jpg';
 
 export type TitleCardAccent = 'yellow' | 'cyan' | 'crimson' | 'emerald';
 
@@ -20,7 +21,7 @@ interface FullScreenTitleCardProps {
   onDismiss: () => void;
 }
 
-const EMBLEM_ART = '/src/assets/images/photo_emblem_core_1795941599338.jpg';
+const EMBLEM_ART = emblemCoreImg;
 
 const ACCENT_STYLE: Record<
   TitleCardAccent,

@@ -17,6 +17,7 @@ import {
   isQuestRecommendedForCapacity,
   type CycleProgress,
 } from '../game/rules';
+import fixerPortraitImg from '../assets/images/photo_fixer_portrait_1795941599976.jpg';
 import {
   SECTORS,
   type CapacityMode,
@@ -39,7 +40,7 @@ interface QuestBoardProps {
   onOpenSystem: () => void;
 }
 
-const FIXER_PORTRAIT_SRC = '/src/assets/images/photo_fixer_portrait_1795941599976.jpg';
+const FIXER_PORTRAIT_SRC = fixerPortraitImg;
 
 const FIXER_BRIEFINGS: Record<CapacityMode, { handler: string; line: string }> = {
   heavy_fog: {

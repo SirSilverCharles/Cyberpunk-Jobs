@@ -32,6 +32,7 @@ import {
   type NeuroExercise,
   type NeuroLabMode,
 } from '../game/rules';
+import neuroLabBannerImg from '../assets/images/photo_neurolab_banner_1795941601942.jpg';
 import type { CapacityMode } from '../types/recovery';
 
 interface NeuroLabViewProps {
@@ -95,7 +96,7 @@ const MODE_ACCENTS: Record<NeuroLabMode, { border: string; badge: string; tag: s
   },
 };
 
-const NEUROLAB_BANNER_SRC = '/src/assets/images/photo_neurolab_banner_1795941601942.jpg';
+const NEUROLAB_BANNER_SRC = neuroLabBannerImg;
 
 export function NeuroLabView({
   capacityMode,

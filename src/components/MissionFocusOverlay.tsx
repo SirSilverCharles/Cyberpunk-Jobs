@@ -17,6 +17,8 @@ import {
   playHoldPulseSound,
   playIgnitionDoneSound,
 } from '../services/soundFx';
+import fixerPortraitImg from '../assets/images/photo_fixer_portrait_1795941599976.jpg';
+import focusBackdropImg from '../assets/images/photo_focus_backdrop_1795941601586.jpg';
 import { SECTORS, type RecoveryQuest } from '../types/recovery';
 
 interface MissionFocusOverlayProps {
@@ -36,8 +38,8 @@ const PRESETS = [
 ];
 
 const HOLD_DURATION_MS = 950;
-const FOCUS_BACKDROP_SRC = '/src/assets/images/photo_focus_backdrop_1795941601586.jpg';
-const FIXER_PORTRAIT_SRC = '/src/assets/images/photo_fixer_portrait_1795941599976.jpg';
+const FOCUS_BACKDROP_SRC = focusBackdropImg;
+const FIXER_PORTRAIT_SRC = fixerPortraitImg;
 
 export function MissionFocusOverlay({
   quest,

@@ -7,6 +7,7 @@ import {
   getCyberwareLoadout,
   type CycleProgress,
 } from '../game/rules';
+import statsCyberwareImg from '../assets/images/photo_stats_cyberware_1795941602119.jpg';
 import {
   CAPACITY_MODES,
   SECTORS,
@@ -28,7 +29,7 @@ interface StatsViewProps {
 }
 
 const SECTOR_ORDER: SectorId[] = ['recovery', 'organize', 'clean', 'systems'];
-const CYBERWARE_ART_SRC = '/src/assets/images/photo_stats_cyberware_1795941602119.jpg';
+const CYBERWARE_ART_SRC = statsCyberwareImg;
 
 const SOURCE_LABELS: Record<SectorId | 'neuro', string> = {
   recovery: 'Recovery XP',

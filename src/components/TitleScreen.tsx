@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
+import emblemCoreImg from '../assets/images/photo_emblem_core_1795941599338.jpg';
+import titleDesktopImg from '../assets/images/photo_title_desktop_1795941599199.jpg';
+import titleMobileImg from '../assets/images/photo_title_mobile_1795941599449.jpg';
 import { calculateLevel } from '../game/rules';
 
 interface TitleScreenProps {
@@ -11,9 +14,9 @@ interface TitleScreenProps {
   onStart: () => void;
 }
 
-const DESKTOP_KEY_ART = '/src/assets/images/photo_title_desktop_1795941599199.jpg';
-const MOBILE_KEY_ART = '/src/assets/images/photo_title_mobile_1795941599449.jpg';
-const EMBLEM_ART = '/src/assets/images/photo_emblem_core_1795941599338.jpg';
+const DESKTOP_KEY_ART = titleDesktopImg;
+const MOBILE_KEY_ART = titleMobileImg;
+const EMBLEM_ART = emblemCoreImg;
 
 export function TitleScreen({
   xp,

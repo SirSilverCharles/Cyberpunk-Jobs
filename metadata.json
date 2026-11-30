@@ -1,0 +1,6 @@
+{
+  "name": "NeuroGrid Recovery",
+  "description": "A cyberpunk-themed gamified ADHD and cognitive recovery deck built around Recovery, Organize, Clean, and Build Systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

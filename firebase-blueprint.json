@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User recovery profile, cognitive capacity dial state, and gamified XP progression.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name."
+        },
+        "capacityMode": {
+          "type": "string",
+          "enum": ["heavy_fog", "steady", "clear"],
+          "description": "Current cognitive energy and brain-fog pacing mode."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total recovery experience points."
+        },
+        "recoveryXp": {
+          "type": "integer",
+          "description": "Experience points earned in the Recovery sector."
+        },
+        "organizeXp": {
+          "type": "integer",
+          "description": "Experience points earned in the Organize sector."
+        },
+        "cleanXp": {
+          "type": "integer",
+          "description": "Experience points earned in the Clean sector."
+        },
+        "systemsXp": {
+          "type": "integer",
+          "description": "Experience points earned in the Build Systems sector."
+        },
+        "neuroXp": {
+          "type": "integer",
+          "description": "Experience points earned in Neuroplasticity drills."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Count of active recovery check-in days."
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10,
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+          "description": "ISO date string (YYYY-MM-DD) of last activity."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether synthesized Web Audio feedback chimes are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "capacityMode",
+        "xp",
+        "recoveryXp",
+        "organizeXp",
+        "cleanXp",
+        "systemsXp",
+        "neuroXp",
+        "streakDays",
+        "lastActiveDate",
+        "soundEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecoveryQuest": {
+      "title": "RecoveryQuest",
+      "description": "Actionable micro-stepped quest across Recovery, Organize, Clean, or Build Systems.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Plain-language quest title."
+        },
+        "sector": {
+          "type": "string",
+          "enum": ["recovery", "organize", "clean", "systems"],
+          "description": "Primary recovery domain sector."
+        },
+        "energyCost": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "description": "Cognitive energy load required."
+        },
+        "xpReward": {
+          "type": "integer",
+          "description": "XP awarded on completion."
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated completion duration in minutes."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Ordered list of tiny micro-steps (max 8)."
+        },
+        "completedStepIndices": {
+          "type": "array",
+          "description": "Indices of completed micro-steps (max 8)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the quest is currently completed."
+        },
+        "isDaily": {
+          "type": "boolean",
+          "description": "Whether the quest resets daily."
+        },
+        "lastCompletedDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10,
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+          "description": "ISO date string of last completion."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Optional context or gentle instructions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "sector",
+        "energyCost",
+        "xpReward",
+        "estimatedMinutes",
+        "steps",
+        "completedStepIndices",
+        "completed",
+        "isDaily",
+        "lastCompletedDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily foundational habits, cognitive clarity rating, and medical/recovery reflection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO date matching the document ID."
+        },
+        "clarityRating": {
+          "type": "integer",
+          "description": "Subjective mental clarity rating from 1 to 5."
+        },
+        "fogLevel": {
+          "type": "string",
+          "enum": ["heavy_fog", "steady", "clear"],
+          "description": "Logged cognitive capacity mode."
+        },
+        "foundations": {
+          "type": "array",
+          "description": "Checked daily foundational recovery keys (max 10)."
+        },
+        "reflection": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600,
+          "description": "Brief daily recovery or medication note."
+        },
+        "neuroSprintsCompleted": {
+          "type": "integer",
+          "description": "Count of neuroplasticity warmup drills completed today."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "clarityRating",
+        "fogLevel",
+        "foundations",
+        "reflection",
+        "neuroSprintsCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemBlueprint": {
+      "title": "SystemBlueprint",
+      "description": "Reusable cognitive infrastructure protocol or routine checklist.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name of the system or SOP."
+        },
+        "sector": {
+          "type": "string",
+          "enum": ["recovery", "organize", "clean", "systems"],
+          "description": "Target sector when deployed as a quest."
+        },
+        "triggerCue": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "When or what triggers this routine."
+        },
+        "checklist": {
+          "type": "array",
+          "description": "Micro-steps in the blueprint (max 10)."
+        },
+        "timesUsed": {
+          "type": "integer",
+          "description": "Number of times this blueprint was deployed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "sector",
+        "triggerCue",
+        "checklist",
+        "timesUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user recovery profile and gamified XP progression."
+    },
+    "/users/{userId}/quests/{questId}": {
+      "schema": {
+        "$ref": "#/entities/RecoveryQuest"
+      },
+      "description": "User's micro-stepped quests across Recovery, Organize, Clean, and Systems."
+    },
+    "/users/{userId}/dailyLogs/{dateId}": {
+      "schema": {
+        "$ref": "#/entities/DailyLog"
+      },
+      "description": "Daily cognitive clarity check-in and foundational recovery habits."
+    },
+    "/users/{userId}/systems/{systemId}": {
+      "schema": {
+        "$ref": "#/entities/SystemBlueprint"
+      },
+      "description": "User's reusable infrastructure protocols and routine templates."
+    }
+  }
+}

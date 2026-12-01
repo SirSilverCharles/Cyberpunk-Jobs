@@ -17,6 +17,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import systemWorkbenchImg from '../assets/images/photo_system_workbench_1795941666202.jpg';
+import { JobEmblemThumb } from './JobGraphic';
 import { findMissingStarterQuests } from '../game/rules';
 import { createStarterQuests } from '../game/seedData';
 import { SECTORS, type RecoveryQuest } from '../types/recovery';
@@ -279,30 +280,33 @@ export function SystemView({
                       data-testid={`system-card-row-${q.id}`}
                       className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
-                      <div className="space-y-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 tabular-nums">
-                          <span className={`font-semibold ${sectorMeta.accentText}`}>
-                            {sectorMeta.label}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>+{q.xpReward} XP</span>
-                          <span aria-hidden="true">·</span>
-                          <span>
-                            {q.steps.length > 0 ? `${q.steps.length} steps` : 'Single-step'}
-                          </span>
-                          {isDefaultCard && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span className="text-slate-500">Base Card</span>
-                            </>
+                      <div className="flex items-start gap-3.5 min-w-0">
+                        <JobEmblemThumb quest={q} />
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 tabular-nums">
+                            <span className={`font-semibold ${sectorMeta.accentText}`}>
+                              {sectorMeta.label}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span>+{q.xpReward} XP</span>
+                            <span aria-hidden="true">·</span>
+                            <span>
+                              {q.steps.length > 0 ? `${q.steps.length} steps` : 'Single-step'}
+                            </span>
+                            {isDefaultCard && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="text-slate-500">Base Card</span>
+                              </>
+                            )}
+                          </div>
+                          <p className={`text-sm font-semibold ${isHidden ? 'text-slate-400' : 'text-slate-100'}`}>
+                            {q.title}
+                          </p>
+                          {q.notes && (
+                            <p className="text-xs text-slate-400 line-clamp-2 sm:truncate">{q.notes}</p>
                           )}
                         </div>
-                        <p className={`text-sm font-semibold ${isHidden ? 'text-slate-400' : 'text-slate-100'}`}>
-                          {q.title}
-                        </p>
-                        {q.notes && (
-                          <p className="text-xs text-slate-400 line-clamp-2 sm:truncate">{q.notes}</p>
-                        )}
                       </div>
 
                       <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
@@ -404,24 +408,27 @@ export function SystemView({
                   data-testid={`base-card-row-${starter.id}`}
                   className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 tabular-nums">
-                      <span className={`font-semibold ${sectorMeta.accentText}`}>
-                        {sectorMeta.label}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>+{starter.xpReward} XP</span>
-                      {!existing && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-rose-300">Removed from Library</span>
-                        </>
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <JobEmblemThumb quest={starter} />
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 tabular-nums">
+                        <span className={`font-semibold ${sectorMeta.accentText}`}>
+                          {sectorMeta.label}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>+{starter.xpReward} XP</span>
+                        {!existing && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-rose-300">Removed from Library</span>
+                          </>
+                        )}
+                      </div>
+                      <p className="text-sm font-semibold text-slate-100">{starter.title}</p>
+                      {starter.notes && (
+                        <p className="text-xs text-slate-400">{starter.notes}</p>
                       )}
                     </div>
-                    <p className="text-sm font-semibold text-slate-100">{starter.title}</p>
-                    {starter.notes && (
-                      <p className="text-xs text-slate-400">{starter.notes}</p>
-                    )}
                   </div>
 
                   <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">

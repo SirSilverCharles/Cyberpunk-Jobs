@@ -18,6 +18,7 @@ import {
   type CycleProgress,
 } from '../game/rules';
 import fixerPortraitImg from '../assets/images/photo_fixer_portrait_1795941599976.jpg';
+import { JobEmblemThumb } from './JobGraphic';
 import {
   SECTORS,
   type CapacityMode,
@@ -196,15 +197,19 @@ export function QuestBoard({
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-50 leading-snug">
-                {rewardQuest.title}
-              </h3>
-
-              {rewardQuest.notes && (
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {rewardQuest.notes}
-                </p>
-              )}
+              <div className="flex items-start gap-3.5">
+                <JobEmblemThumb quest={rewardQuest} size="md" />
+                <div className="space-y-1 min-w-0">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-50 leading-snug">
+                    {rewardQuest.title}
+                  </h3>
+                  {rewardQuest.notes && (
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      {rewardQuest.notes}
+                    </p>
+                  )}
+                </div>
+              </div>
 
               <div className="pt-3 border-t border-cyan-500/20 space-y-1">
                 <p className="text-xs font-mono text-slate-400 tabular-nums pb-1">
@@ -466,19 +471,22 @@ export function QuestBoard({
                       )}
                     </div>
 
-                    {/* Title & Notes */}
+                    {/* Task Icon, Title & Notes */}
                     <div className="flex items-start justify-between gap-3">
-                      <div className="space-y-1">
-                        <h3
-                          className={`text-lg font-bold leading-snug ${
-                            quest.completed ? 'line-through text-slate-400' : 'text-slate-50'
-                          }`}
-                        >
-                          {quest.title}
-                        </h3>
-                        {quest.notes && (
-                          <p className="text-xs text-slate-400 leading-relaxed">{quest.notes}</p>
-                        )}
+                      <div className="flex items-start gap-3.5 min-w-0">
+                        <JobEmblemThumb quest={quest} size="md" />
+                        <div className="space-y-1 min-w-0">
+                          <h3
+                            className={`text-lg font-bold leading-snug ${
+                              quest.completed ? 'line-through text-slate-400' : 'text-slate-50'
+                            }`}
+                          >
+                            {quest.title}
+                          </h3>
+                          {quest.notes && (
+                            <p className="text-xs text-slate-400 leading-relaxed">{quest.notes}</p>
+                          )}
+                        </div>
                       </div>
 
                       <button

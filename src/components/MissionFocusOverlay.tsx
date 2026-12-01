@@ -19,6 +19,7 @@ import {
 } from '../services/soundFx';
 import fixerPortraitImg from '../assets/images/photo_fixer_portrait_1795941599976.jpg';
 import focusBackdropImg from '../assets/images/photo_focus_backdrop_1795941601586.jpg';
+import { JobCardGraphic } from './JobGraphic';
 import { SECTORS, type RecoveryQuest } from '../types/recovery';
 
 interface MissionFocusOverlayProps {
@@ -245,8 +246,11 @@ export function MissionFocusOverlay({
           animate={{ opacity: 1, x: 0, scale: 1 }}
           exit={{ opacity: 0, x: '28%', scale: 0.92 }}
           transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl w-full cyber-hud-panel cyber-chamfer p-5 sm:p-8 space-y-6"
+          className="max-w-2xl w-full cyber-hud-panel cyber-chamfer overflow-hidden"
         >
+          <JobCardGraphic quest={quest} variant="focus" />
+
+          <div className="p-5 sm:p-8 space-y-6">
           {/* Active Job Header & Fixer Briefing Tag */}
           <div className="space-y-2.5 text-center">
             <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider">
@@ -469,6 +473,7 @@ export function MissionFocusOverlay({
                   : `Complete Job (+${quest.xpReward} XP)`}
               </button>
             )}
+          </div>
           </div>
         </motion.div>
       </main>
